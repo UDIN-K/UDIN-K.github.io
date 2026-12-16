@@ -16,20 +16,6 @@ export interface Project {
     techStack: string[];
 }
 
-export enum AIMode {
-    TEXT = 'TEXT',
-    IMAGE = 'IMAGE'
-}
-
-export interface AIChatMessage {
-    id: string;
-    role: 'user' | 'model';
-    content: string; // Text content or Image URL
-    type: 'text' | 'image';
-    timestamp: number;
-    attachment?: string; // Base64 image
-}
-
 export interface Certificate {
     id: string;
     title: string;
