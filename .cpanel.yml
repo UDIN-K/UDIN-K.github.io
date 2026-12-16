@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/udik9736/public_html/
+    - export PATH=$PATH:/usr/local/bin:$(ls -d /opt/alt/alt-nodejs*/root/usr/bin 2>/dev/null | tail -n 1)
+    - npm ci --include=dev --no-audit --no-fund
+    - npm run build:static
+    - find ${DEPLOYPATH} -mindepth 1 -maxdepth 1 ! -name '.well-known' ! -name 'cgi-bin' ! -name '.htaccess' ! -name '.user.ini' -exec rm -rf {} +
+    - /bin/cp -R dist/. ${DEPLOYPATH}
